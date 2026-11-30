@@ -1,0 +1,164 @@
+* { box-sizing: border-box; }
+
+body.is-home {
+  --h-bg: #0d0d24;
+  --h-ink: #f2f2f2;
+  --h-muted: #a6a6bc;
+  --h-line: rgba(242, 242, 242, .14);
+  --h-line-strong: rgba(242, 242, 242, .28);
+  --h-blue: #0000f2;
+  --h-accent-text: #9a9aff;
+  --h-sans: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --h-display: "Oswald", "Arial Narrow", "MiSans", "Microsoft YaHei", sans-serif;
+  --h-mono: "IBM Plex Mono", "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --h-gutter: clamp(20px, 4vw, 56px);
+  --h-max: 1360px;
+  --h-ease: cubic-bezier(.16, 1, .3, 1);
+  --v-ease: cubic-bezier(.16, 1, .3, 1);
+  --meta: #0d0d24;
+  margin: 0;
+  background-color: var(--h-bg);
+  color: var(--h-ink);
+  font-family: var(--h-sans);
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .35s ease, color .35s ease;
+}
+
+html[data-theme="day"] body.is-home[class] {
+  --h-bg: #e9e4d6;
+  --h-ink: #15130e;
+  --h-muted: #4e4a3e;
+  --h-line: rgba(30, 26, 18, .18);
+  --h-line-strong: rgba(30, 26, 18, .32);
+  --h-accent-text: #0000c2;
+  --meta: #e9e4d6;
+  background-color: var(--h-bg);
+}
+
+html:has(body.is-home) { background: #0d0d24; }
+html[data-theme="day"]:has(body.is-home) { background: #e9e4d6; }
+
+body.is-home main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.is-home a { color: inherit; text-decoration: none; }
+body.is-home a:hover { text-decoration: none; }
+body.is-home :focus-visible { outline: 2px solid var(--h-accent-text); outline-offset: 4px; }
+body.is-home ::selection { background: var(--h-blue); color: #fff; }
+
+body.is-home .h-wrap {
+  max-width: var(--h-max);
+  margin: 0 auto;
+  padding: 0 var(--h-gutter);
+}
+
+.h-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--h-gutter);
+  border-bottom: 1px solid transparent;
+  background: var(--h-bg);
+  background: color-mix(in srgb, var(--h-bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  transition: border-color .2s, background-color .35s;
+}
+.h-header.is-stuck { border-bottom-color: var(--h-line); }
+
+.h-brand {
+  font-family: var(--h-display);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.h-nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 28px); }
+.h-nav a {
+  padding: 10px 0;
+  color: var(--h-muted);
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  transition: color .18s;
+}
+.h-nav a:hover { color: var(--h-ink); }
+
+.h-header .theme-toggle {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--h-line-strong);
+  color: var(--h-muted);
+}
+.h-header .theme-toggle:hover {
+  border-color: var(--h-ink);
+  color: var(--h-ink);
+  background: transparent;
+}
+
+.theme-toggle {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--h-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--h-muted);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, transform .2s;
+}
+.theme-toggle:hover {
+  color: var(--h-ink);
+  border-color: var(--h-line-strong);
+  background: transparent;
+}
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle svg { width: 15px; height: 15px; display: block; pointer-events: none; }
+.theme-toggle__moon { display: none; }
+html[data-theme="night"] .theme-toggle__sun { display: none; }
+html[data-theme="night"] .theme-toggle__moon { display: block; }
+
+.h-footer { padding: 34px 0 28px; }
+.h-footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.h-footer__top a { color: var(--h-muted); font-size: 12.5px; }
+.h-footer__top a:hover { color: var(--h-ink); }
+.h-footer__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--h-line);
+  color: var(--h-muted);
+  font-size: 11.5px;
+}
+
+@media (max-width: 640px) {
+  .h-header { height: 60px; }
+  .h-brand { font-size: 14px; }
+  .h-nav { gap: 14px; }
+  .h-nav a { padding: 13px 0; font-size: 11.5px; }
+  .h-header .theme-toggle { width: 38px; height: 38px; }
+}
